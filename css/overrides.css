@@ -38,10 +38,27 @@ ol {
    OVERRIDE NEXTCLOUD CONTAINER VARIABLES
    ============================================ */
 
-/* Override body container radius to use NL Design border radius. */
+/* Override body container radius to use NL Design border radius.
+ *
+ * --body-container-radius is NOT purely decorative in Nextcloud. Core also
+ * consumes it as a length elsewhere, notably:
+ *
+ *   #app-content::-webkit-scrollbar-button { height: var(--body-container-radius) }
+ *
+ * Most NL Design token sets set --nldesign-border-radius to 0, because sharp
+ * corners are the house style for Dutch government interfaces, and
+ * css/defaults.css also defaults it to 0. Piping that straight through means a
+ * default install computes --body-container-radius: 0.
+ *
+ * We hit a Files list that would not scroll at all on a Nextcloud 33 instance
+ * whose theme had zeroed this variable, and restoring a non-zero value fixed
+ * it. We could not isolate the exact mechanism, so this is deliberately a
+ * floor rather than a claim: keep at least 1px so no core consumer of this
+ * variable collapses to zero, while sharp corners remain visually intact.
+ */
 :root,
 body {
-	--body-container-radius: var(--nldesign-border-radius) !important;
+	--body-container-radius: max(1px, var(--nldesign-border-radius)) !important;
 	--body-container-margin: 15px !important;
 }
 
