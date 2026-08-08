@@ -375,12 +375,22 @@ the CI, release pipeline, gate suite and hexagonal layout to copy. Broadening
 
 ---
 
-## 9. Decisions needed before implementation
+## 9. Decisions — ratified by the product owner, 2026-08-09
 
-1. **side_menu** — replace it (uninstall, migrate its config) or ship the rail
-   alongside with detect-and-defer? Affects a live instance.
-2. **Repository** — confirm `nldesign-shell` as a third app, per §8.
-3. **Declared version range** — `nldesign-icons` learned that a support range
+1. **side_menu: replaced.** When the rail ships, side_menu is disabled on the
+   live instance. Detect-and-defer (§7) protects the transition window only —
+   it is not a permanent arrangement, because "coexist" concretely means the
+   rail never mounts where side_menu is enabled.
+2. **Repository: `nldesign-shell`, a third app**, scaffolded from
+   `nldesign-icons`, per §8 and the ratified scope boundary.
+3. **Declared range: Nextcloud 33–34 now, widen later with evidence.** Matches
+   `nldesign-icons` and the live instance; the OCP pin equals the floor, so the
+   existing gates already enforce the claim. Widening to 28+ requires the CI
+   matrix or `@since` lint described below *first*.
+
+The original decision context, kept for the reasoning:
+
+3. *(context)* **Declared version range** — `nldesign-icons` learned that a support range
    is a promise that must be backed by evidence. The stable-surface table in §2
    covers 28→master, so a wide range is defensible here in a way it was not for
    fingerprints.
